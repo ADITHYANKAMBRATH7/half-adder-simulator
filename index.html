@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Half Adder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #0a0e17;
+            --bg-card: rgba(17, 24, 39, 0.85);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --neon-cyan: #38bdf8;
+            --neon-cyan-glow: rgba(56, 189, 248, 0.25);
+            --neon-green: #10b981;
+            --neon-green-glow: rgba(16, 185, 129, 0.25);
+            --text-high: #f8fafc;
+            --text-med: #94a3b8;
+            --text-low: #64748b;
+            --font-ui: 'Inter', -apple-system, sans-serif;
+            --font-code: 'JetBrains Mono', monospace;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 60%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 32px 32px, 32px 32px;
+            color: var(--text-high);
+            font-family: var(--font-ui);
+            min-height: 100vh;
+            padding: 36px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 8px;
+        }
+
+        .brand-title h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #ffffff 40%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-title p {
+            font-size: 0.9rem;
+            color: var(--text-med);
+            margin-top: 4px;
+        }
+
+        .live-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-family: var(--font-code);
+            color: #34d399;
+        }
+
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        /* Main Circuit Simulator Card */
+        .simulator-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            position: relative;
+        }
+
+        .card-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-tag {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-low);
+        }
+
+        .state-pill {
+            font-family: var(--font-code);
+            font-size: 0.8rem;
+            color: var(--neon-cyan);
+            background: rgba(56, 189, 248, 0.1);
+            padding: 4px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+
+        /* 3-Column Circuit Grid */
+        .circuit-grid {
+            display: grid;
+            grid-template-columns: 200px 1fr 240px;
+            gap: 24px;
+            align-items: center;
+            background: rgba(10, 14, 23, 0.6);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 24px;
+        }
+
+        /* Inputs Column */
+        .inputs-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .switch-card {
+            background: rgba(17, 24, 39, 0.9);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .switch-card.active-high {
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.15);
+        }
+
+        .switch-meta {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .switch-sub {
+            font-size: 0.7rem;
+            color: var(--text-low);
+            text-transform: uppercase;
+        }
+
+        .switch-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .btn-switch {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            border: 2px solid var(--border-subtle);
+            background: #1e293b;
+            color: var(--text-low);
+            font-family: var(--font-code);
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-switch.on {
+            background: var(--neon-cyan);
+            border-color: #7dd3fc;
+            color: #032b43;
+            box-shadow: 0 0 18px var(--neon-cyan-glow);
+            transform: scale(1.05);
+        }
+
+        /* Center SVG Gate Schematic */
+        .schematic-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .schematic-svg {
+            width: 100%;
+            height: 170px;
+        }
+
+        /* Outputs Column */
+        .outputs-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .out-card {
+            background: rgba(17, 24, 39, 0.9);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .out-card.sum-lit-card {
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.12);
+        }
+
+        .out-card.carry-lit-card {
+            border-color: rgba(16, 185, 129, 0.4);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.12);
+        }
+
+        .out-digit {
+            font-family: var(--font-code);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-low);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .out-digit.sum-lit {
+            color: #38bdf8;
+            border-color: rgba(56, 189, 248, 0.4);
+            background: rgba(56, 189, 248, 0.1);
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .out-digit.carry-lit {
+            color: #34d399;
+            border-color: rgba(16, 185, 129, 0.4);
+            background: rgba(16, 185, 129, 0.1);
+            text-shadow: 0 0 10px var(--neon-green);
+        }
+
+        /* Formula Banner */
+        .formula-bar {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-code);
+            font-size: 0.95rem;
+        }
+
+        .formula-label {
+            color: var(--text-med);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .formula-val {
+            color: var(--text-high);
+            font-weight: 700;
+        }
+
+        /* Truth Table Card */
+        .table-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            backdrop-filter: blur(16px);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 12px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        th {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-low);
+            font-weight: 700;
+        }
+
+        tr.active-row {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--neon-cyan);
+            font-weight: 700;
+        }
+
+        tr.active-row td {
+            border-bottom-color: rgba(56, 189, 248, 0.3);
+        }
+
+        /* Equations Grid */
+        .eq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .eq-card {
+            background: rgba(10, 14, 23, 0.6);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .eq-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .eq-code {
+            font-family: var(--font-code);
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .eq-desc {
+            font-size: 0.8rem;
+            color: var(--text-low);
+        }
+
+        @media (max-width: 768px) {
+            .circuit-grid { grid-template-columns: 1fr; }
+            .eq-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+            <div class="brand-title">
+                <h1>Half Adder</h1>
+                <p>Digital Combinational Logic Circuit</p>
+            </div>
+            <div class="live-badge">
+                <div class="pulse-dot"></div>
+                <span>CIRCUIT ACTIVE</span>
+            </div>
+        </header>
+
+        <!-- Main Circuit Simulator Card -->
+        <div class="simulator-card">
+            <div class="card-header-bar">
+                <span class="card-tag">Logic Gate Simulation</span>
+                <span id="statePill" class="state-pill">A = 0, B = 0</span>
+            </div>
+
+            <!-- Circuit Canvas Grid -->
+            <div class="circuit-grid">
+                
+                <!-- Inputs -->
+                <div class="inputs-col">
+                    <div id="cardA" class="switch-card">
+                        <div class="switch-meta">
+                            <span class="switch-sub">TERMINAL 1</span>
+                            <span class="switch-title">Input A</span>
+                        </div>
+                        <button id="btnA" class="btn-switch" onclick="toggleBit('A')">0</button>
+                    </div>
+
+                    <div id="cardB" class="switch-card">
+                        <div class="switch-meta">
+                            <span class="switch-sub">TERMINAL 2</span>
+                            <span class="switch-title">Input B</span>
+                        </div>
+                        <button id="btnB" class="btn-switch" onclick="toggleBit('B')">0</button>
+                    </div>
+                </div>
+
+                <!-- Schematic Logic Gates SVG -->
+                <div class="schematic-box">
+                    <svg class="schematic-svg" viewBox="0 0 340 160">
+                        <!-- Wire Path Input A -->
+                        <path id="pathA_XOR" d="M 20 40 L 110 40" stroke="#334155" stroke-width="3" fill="none"/>
+                        <path id="pathA_AND" d="M 50 40 L 50 110 L 110 110" stroke="#334155" stroke-width="2.5" fill="none"/>
+                        
+                        <!-- Wire Path Input B -->
+                        <path id="pathB_AND" d="M 20 120 L 110 120" stroke="#334155" stroke-width="3" fill="none"/>
+                        <path id="pathB_XOR" d="M 70 120 L 70 55 L 110 55" stroke="#334155" stroke-width="2.5" fill="none"/>
+
+                        <!-- XOR Gate (SUM) -->
+                        <path d="M 110 30 Q 130 48 110 65 Q 150 65 175 48 Q 150 30 110 30 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                        <path d="M 103 30 Q 123 48 103 65" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                        <text x="127" y="52" fill="#38bdf8" font-size="9" font-family="'JetBrains Mono', monospace" font-weight="bold">XOR</text>
+
+                        <!-- AND Gate (CARRY) -->
+                        <path d="M 110 100 L 145 100 A 18 18 0 0 1 145 135 L 110 135 Z" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                        <text x="120" y="121" fill="#10b981" font-size="9" font-family="'JetBrains Mono', monospace" font-weight="bold">AND</text>
+
+                        <!-- Output Wires -->
+                        <path id="pathSumOut" d="M 175 48 L 300 48" stroke="#334155" stroke-width="3" fill="none"/>
+                        <path id="pathCarryOut" d="M 163 118 L 300 118" stroke="#334155" stroke-width="3" fill="none"/>
+                    </svg>
+                </div>
+
+                <!-- Outputs -->
+                <div class="outputs-col">
+                    <div id="cardSum" class="out-card">
+                        <div>
+                            <div class="switch-sub" style="color:var(--neon-cyan);">SUM (S)</div>
+                            <div style="font-size:0.8rem; color:var(--text-med);">A ⊕ B (XOR)</div>
+                        </div>
+                        <div id="digitSum" class="out-digit">0</div>
+                    </div>
+
+                    <div id="cardCarry" class="out-card">
+                        <div>
+                            <div class="switch-sub" style="color:var(--neon-green);">CARRY (C)</div>
+                            <div style="font-size:0.8rem; color:var(--text-med);">A · B (AND)</div>
+                        </div>
+                        <div id="digitCarry" class="out-digit">0</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Formula Banner -->
+            <div class="formula-bar">
+                <span class="formula-label">Binary Arithmetic Formula:</span>
+                <span id="formulaVal" class="formula-val">0 + 0 = 00₂ (Decimal 0)</span>
+            </div>
+        </div>
+
+        <!-- Truth Table & Equations Card -->
+        <div class="table-card">
+            <span class="card-tag">Truth Table & Boolean Expressions</span>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>State</th>
+                        <th>Input A</th>
+                        <th>Input B</th>
+                        <th>Sum (A ⊕ B)</th>
+                        <th>Carry (A · B)</th>
+                        <th>Binary Result</th>
+                        <th>Decimal</th>
+                    </tr>
+                </thead>
+                <tbody id="truthTableBody">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+
+            <!-- Boolean Logic Equations -->
+            <div class="eq-grid">
+                <div class="eq-card">
+                    <span class="eq-tag" style="color:var(--neon-cyan);">SUM LOGIC (XOR GATE)</span>
+                    <span class="eq-code" style="color:#38bdf8;">S = A ⊕ B = A'B + AB'</span>
+                    <span class="eq-desc">Output is 1 when exactly one input is high (odd parity).</span>
+                </div>
+                <div class="eq-card">
+                    <span class="eq-tag" style="color:var(--neon-green);">CARRY LOGIC (AND GATE)</span>
+                    <span class="eq-code" style="color:#34d399;">C = A · B</span>
+                    <span class="eq-desc">Output is 1 only when both inputs are simultaneously high.</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Logic Engine Script -->
+    <script>
+        let bitA = 0;
+        let bitB = 0;
+
+        const TRUTH_TABLE = [
+            { a: 0, b: 0, sum: 0, carry: 0, bin: "00₂", dec: 0 },
+            { a: 0, b: 1, sum: 1, carry: 0, bin: "01₂", dec: 1 },
+            { a: 1, b: 0, sum: 1, carry: 0, bin: "01₂", dec: 1 },
+            { a: 1, b: 1, sum: 0, carry: 1, bin: "10₂", dec: 2 }
+        ];
+
+        function toggleBit(key) {
+            if (key === 'A') bitA = bitA === 0 ? 1 : 0;
+            else bitB = bitB === 0 ? 1 : 0;
+            refreshUI();
+        }
+
+        function refreshUI() {
+            const sum = bitA ^ bitB;
+            const carry = bitA & bitB;
+
+            // 1. Update Input Buttons
+            const btnA = document.getElementById('btnA');
+            btnA.innerText = bitA;
+            btnA.classList.toggle('on', bitA === 1);
+            document.getElementById('cardA').classList.toggle('active-high', bitA === 1);
+
+            const btnB = document.getElementById('btnB');
+            btnB.innerText = bitB;
+            btnB.classList.toggle('on', bitB === 1);
+            document.getElementById('cardB').classList.toggle('active-high', bitB === 1);
+
+            // 2. Update Output Digits
+            const digitSum = document.getElementById('digitSum');
+            digitSum.innerText = sum;
+            digitSum.classList.toggle('sum-lit', sum === 1);
+            document.getElementById('cardSum').classList.toggle('sum-lit-card', sum === 1);
+
+            const digitCarry = document.getElementById('digitCarry');
+            digitCarry.innerText = carry;
+            digitCarry.classList.toggle('carry-lit', carry === 1);
+            document.getElementById('cardCarry').classList.toggle('carry-lit-card', carry === 1);
+
+            // 3. Update Wire Glows
+            document.getElementById('pathA_XOR').setAttribute('stroke', bitA ? '#38bdf8' : '#334155');
+            document.getElementById('pathA_AND').setAttribute('stroke', bitA ? '#38bdf8' : '#334155');
+            document.getElementById('pathB_AND').setAttribute('stroke', bitB ? '#38bdf8' : '#334155');
+            document.getElementById('pathB_XOR').setAttribute('stroke', bitB ? '#38bdf8' : '#334155');
+            document.getElementById('pathSumOut').setAttribute('stroke', sum ? '#38bdf8' : '#334155');
+            document.getElementById('pathCarryOut').setAttribute('stroke', carry ? '#10b981' : '#334155');
+
+            // 4. Update Header Badge and Math Bar
+            const dec = (carry * 2) + sum;
+            document.getElementById('statePill').innerText = `A = ${bitA}, B = ${bitB}`;
+            document.getElementById('formulaVal').innerText = `${bitA} + ${bitB} = ${carry}${sum}₂ (Decimal ${dec})`;
+
+            // 5. Render Truth Table with Active Highlight
+            const tbody = document.getElementById('truthTableBody');
+            tbody.innerHTML = TRUTH_TABLE.map((row, idx) => {
+                const isActive = (row.a === bitA && row.b === bitB);
+                return `
+                    <tr class="${isActive ? 'active-row' : ''}">
+                        <td>Row ${idx + 1} ${isActive ? '👉 [ACTIVE]' : ''}</td>
+                        <td>${row.a}</td>
+                        <td>${row.b}</td>
+                        <td><strong style="color:#38bdf8;">${row.sum}</strong></td>
+                        <td><strong style="color:#34d399;">${row.carry}</strong></td>
+                        <td><code>${row.bin}</code></td>
+                        <td>${row.dec}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        window.onload = refreshUI;
+    </script>
+</body>
+</html>

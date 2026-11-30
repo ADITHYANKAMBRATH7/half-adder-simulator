@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truth Table - Half Adder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #0a0e17;
+            --bg-card: rgba(17, 24, 39, 0.85);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --neon-cyan: #38bdf8;
+            --neon-green: #10b981;
+            --text-high: #f8fafc;
+            --text-med: #94a3b8;
+            --text-low: #64748b;
+            --font-ui: 'Inter', -apple-system, sans-serif;
+            --font-code: 'JetBrains Mono', monospace;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-base);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 60%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 32px 32px, 32px 32px;
+            color: var(--text-high);
+            font-family: var(--font-ui);
+            min-height: 100vh;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .prototype-shell {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Top Nav Bar */
+        .nav-bar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 9999px;
+            padding: 6px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(12px);
+        }
+
+        .screen-tabs {
+            display: flex;
+            gap: 6px;
+        }
+
+        .screen-tab {
+            padding: 8px 18px;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--text-med);
+            transition: all 0.2s;
+        }
+
+        .screen-tab:hover { color: var(--text-high); background: rgba(255, 255, 255, 0.04); }
+
+        .screen-tab.active {
+            background: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
+        }
+
+        .figma-badge {
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            color: var(--text-low);
+            padding-right: 12px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+        }
+
+        .header-title h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .header-title p {
+            font-size: 0.85rem;
+            color: var(--text-med);
+            margin-top: 2px;
+        }
+
+        .card-screen {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            backdrop-filter: blur(16px);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        th {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-low);
+            font-weight: 700;
+        }
+
+        tr.row-lit {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--neon-cyan);
+            font-weight: 700;
+        }
+
+        tr.row-lit td {
+            border-bottom-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .equations-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .eq-box {
+            background: rgba(10, 14, 23, 0.6);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .eq-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .eq-code {
+            font-family: var(--font-code);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .prototype-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+        }
+
+        .page-link-btn {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .page-link-btn:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="prototype-shell">
+
+        <!-- Navigation Bar -->
+        <nav class="nav-bar">
+            <div class="screen-tabs">
+                <a href="index.html" class="screen-tab">⚡ Simulator</a>
+                <a href="datastructures.html" class="screen-tab">📦 Data Structures</a>
+                <a href="truthtable.html" class="screen-tab active">📊 Truth Table</a>
+            </div>
+        </nav>
+
+        <!-- Header -->
+        <header>
+            <div class="header-title">
+                <h1>Truth Table & Logic</h1>
+                <p>4-State Combinational Matrix & Boolean Equations</p>
+            </div>
+        </header>
+
+        <!-- Main Screen Card -->
+        <div class="card-screen">
+            <span style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:var(--text-low); letter-spacing:0.06em;">
+                Digital Characteristics (2² = 4 States)
+            </span>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>State</th>
+                        <th>Input A</th>
+                        <th>Input B</th>
+                        <th>Sum (A ⊕ B)</th>
+                        <th>Carry (A · B)</th>
+                        <th>Binary Result</th>
+                        <th>Decimal</th>
+                    </tr>
+                </thead>
+                <tbody id="truthTableRows">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+
+            <div class="equations-grid">
+                <div class="eq-box">
+                    <span class="eq-title" style="color:var(--neon-cyan);">SUM EXPRESSION (XOR GATE)</span>
+                    <span class="eq-code" style="color:#38bdf8;">S = A ⊕ B = A'B + AB'</span>
+                    <span style="font-size:0.8rem; color:var(--text-low);">Active when an odd number of inputs are high (1).</span>
+                </div>
+                <div class="eq-box">
+                    <span class="eq-title" style="color:var(--neon-green);">CARRY EXPRESSION (AND GATE)</span>
+                    <span class="eq-code" style="color:#34d399;">C = A · B</span>
+                    <span style="font-size:0.8rem; color:var(--text-low);">Active only when both inputs are simultaneously high (1).</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="prototype-footer">
+            <a href="datastructures.html" class="page-link-btn">← Data Structures</a>
+            <span style="font-size:0.85rem; color:var(--text-med);">Half Adder System</span>
+            <a href="index.html" class="page-link-btn">Simulator ↺</a>
+        </div>
+
+    </div>
+
+    <script>
+        const bitA = parseInt(localStorage.getItem('bitA')) || 0;
+        const bitB = parseInt(localStorage.getItem('bitB')) || 0;
+
+        const TRUTH_TABLE = [
+            { a: 0, b: 0, sum: 0, carry: 0, bin: "00₂", dec: 0 },
+            { a: 0, b: 1, sum: 1, carry: 0, bin: "01₂", dec: 1 },
+            { a: 1, b: 0, sum: 1, carry: 0, bin: "01₂", dec: 1 },
+            { a: 1, b: 1, sum: 0, carry: 1, bin: "10₂", dec: 2 }
+        ];
+
+        window.onload = function() {
+            const tbody = document.getElementById('truthTableRows');
+            tbody.innerHTML = TRUTH_TABLE.map((row, idx) => {
+                const isMatch = (row.a === bitA && row.b === bitB);
+                return `
+                    <tr class="${isMatch ? 'row-lit' : ''}">
+                        <td>Row ${idx + 1} ${isMatch ? '👉 [ACTIVE]' : ''}</td>
+                        <td>${row.a}</td>
+                        <td>${row.b}</td>
+                        <td><strong style="color:#38bdf8;">${row.sum}</strong></td>
+                        <td><strong style="color:#34d399;">${row.carry}</strong></td>
+                        <td><code>${row.bin}</code></td>
+                        <td>${row.dec}</td>
+                    </tr>
+                `;
+            }).join('');
+        };
+    </script>
+</body>
+</html>

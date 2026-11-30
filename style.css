@@ -1,0 +1,382 @@
+/* ==========================================================================
+   HALF ADDER SIMULATOR - STYLESHEET (style.css)
+   ========================================================================== */
+
+:root {
+    --bg-base: #0a0e17;
+    --bg-card: rgba(17, 24, 39, 0.85);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --neon-cyan: #38bdf8;
+    --neon-cyan-glow: rgba(56, 189, 248, 0.25);
+    --neon-green: #10b981;
+    --neon-green-glow: rgba(16, 185, 129, 0.25);
+    --text-high: #f8fafc;
+    --text-med: #94a3b8;
+    --text-low: #64748b;
+    --font-ui: 'Inter', -apple-system, sans-serif;
+    --font-code: 'JetBrains Mono', monospace;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-base);
+    background-image: 
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 60%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 32px 32px, 32px 32px;
+    color: var(--text-high);
+    font-family: var(--font-ui);
+    min-height: 100vh;
+    padding: 36px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+}
+
+.brand-title h1 {
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #ffffff 40%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brand-title p {
+    font-size: 0.9rem;
+    color: var(--text-med);
+    margin-top: 4px;
+}
+
+.live-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-family: var(--font-code);
+    color: #34d399;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 10px #10b981;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+/* Main Circuit Simulator Card */
+.simulator-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.card-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-low);
+}
+
+.state-pill {
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    color: var(--neon-cyan);
+    background: rgba(56, 189, 248, 0.1);
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+/* 3-Column Circuit Grid */
+.circuit-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr 240px;
+    gap: 24px;
+    align-items: center;
+    background: rgba(10, 14, 23, 0.6);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 24px;
+}
+
+/* Inputs Column */
+.inputs-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.switch-card {
+    background: rgba(17, 24, 39, 0.9);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.switch-card.active-high {
+    border-color: rgba(56, 189, 248, 0.4);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.15);
+}
+
+.switch-meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.switch-sub {
+    font-size: 0.7rem;
+    color: var(--text-low);
+    text-transform: uppercase;
+}
+
+.switch-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.btn-switch {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 2px solid var(--border-subtle);
+    background: #1e293b;
+    color: var(--text-low);
+    font-family: var(--font-code);
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-switch.on {
+    background: var(--neon-cyan);
+    border-color: #7dd3fc;
+    color: #032b43;
+    box-shadow: 0 0 18px var(--neon-cyan-glow);
+    transform: scale(1.05);
+}
+
+/* Center Schematic */
+.schematic-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.schematic-svg {
+    width: 100%;
+    height: 170px;
+}
+
+/* Outputs Column */
+.outputs-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.out-card {
+    background: rgba(17, 24, 39, 0.9);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.out-card.sum-lit-card {
+    border-color: rgba(56, 189, 248, 0.4);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.12);
+}
+
+.out-card.carry-lit-card {
+    border-color: rgba(16, 185, 129, 0.4);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.12);
+}
+
+.out-digit {
+    font-family: var(--font-code);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-low);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+}
+
+.out-digit.sum-lit {
+    color: #38bdf8;
+    border-color: rgba(56, 189, 248, 0.4);
+    background: rgba(56, 189, 248, 0.1);
+    text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.out-digit.carry-lit {
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.4);
+    background: rgba(16, 185, 129, 0.1);
+    text-shadow: 0 0 10px var(--neon-green);
+}
+
+/* Formula Banner */
+.formula-bar {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-code);
+    font-size: 0.95rem;
+}
+
+.formula-label {
+    color: var(--text-med);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.formula-val {
+    color: var(--text-high);
+    font-weight: 700;
+}
+
+/* Truth Table Card */
+.table-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th, td {
+    padding: 12px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-low);
+    font-weight: 700;
+}
+
+tr.active-row {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--neon-cyan);
+    font-weight: 700;
+}
+
+tr.active-row td {
+    border-bottom-color: rgba(56, 189, 248, 0.3);
+}
+
+/* Equations Grid */
+.eq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.eq-card {
+    background: rgba(10, 14, 23, 0.6);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.eq-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.eq-code {
+    font-family: var(--font-code);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.eq-desc {
+    font-size: 0.8rem;
+    color: var(--text-low);
+}

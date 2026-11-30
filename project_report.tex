@@ -1,0 +1,1048 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==============================
+% PACKAGES
+% ==============================
+\usepackage[a4paper,margin=1in,headheight=15pt,headsep=12pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath}
+\usepackage{setspace}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[utf8]{inputenc}
+
+% Increase headheight as suggested by fancyhdr
+\setlength{\headheight}{24.02pt}
+
+% ==============================
+% COLOUR
+% ==============================
+\definecolor{headingblue}{RGB}{35,75,135}
+\definecolor{codebg}{RGB}{248,250,252}
+\definecolor{codeborder}{RGB}{203,213,225}
+\definecolor{keywordblue}{RGB}{37,99,235}
+\definecolor{stringgreen}{RGB}{16,185,129}
+\definecolor{commentgray}{RGB}{100,116,139}
+
+% ==============================
+% LANGUAGE DEFINITIONS FOR LISTINGS
+% ==============================
+\lstdefinelanguage{JavaScript}{
+  keywords={let, const, var, function, return, new, if, else, for, while, document, window, onload, Number, Date},
+  keywordstyle=\color{keywordblue}\bfseries,
+  ndkeywords={class, export, boolean, throw, implements, import, this},
+  ndkeywordstyle=\color{keywordblue}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{commentgray}\itshape,
+  stringstyle=\color{stringgreen},
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{CSS}{
+  keywords={color, background, margin, padding, font, weight, display, flex, grid, border, radius, width, height, align, justify, box, shadow, transition},
+  sensitive=true,
+  comment=[s]{/*}{*/},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{commentgray}\itshape,
+  stringstyle=\color{stringgreen},
+  morestring=[b]',
+  morestring=[b]"
+}
+
+% ==============================
+% SECTION FORMATTING
+% ==============================
+\titleformat{\section}
+{\color{headingblue}\normalfont\Large\bfseries}
+{}{0pt}{}
+
+\titlespacing*{\section}
+{0pt}{0.65cm}{0.35cm}
+
+% ==============================
+% PARAGRAPH SETTINGS
+% ==============================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\setlist[itemize]{
+    leftmargin=1.1cm,
+    itemsep=5pt,
+    topsep=3pt
+}
+
+% Line spacing
+\onehalfspacing
+
+% ==============================
+% PAGE BORDER
+% ==============================
+\AddToShipoutPictureBG{%
+\begin{tikzpicture}[remember picture,overlay]
+\draw[color=headingblue,line width=0.7pt]
+([xshift=0.7cm,yshift=-0.7cm]current page.north west)
+rectangle
+([xshift=-0.7cm,yshift=0.7cm]current page.south east);
+\end{tikzpicture}
+}
+
+% ==============================
+% HEADER AND FOOTER
+% ==============================
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{\small Combined Assignment}
+\fancyhead[R]{\small Half Adder Simulator}
+
+\renewcommand{\headrulewidth}{0.7pt}
+\renewcommand{\headrule}{%
+\hbox to\headwidth{%
+\color{headingblue}\leaders\hrule height \headrulewidth\hfill}}
+
+\fancyfoot[C]{\thepage}
+\renewcommand{\footrulewidth}{0pt}
+
+% ==============================
+% LISTINGS (CODE FORMATTING - NO LINE NUMBERS)
+% ==============================
+\lstset{
+    basicstyle=\ttfamily\scriptsize,
+    numbers=none,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeborder},
+    framerule=0.6pt,
+    breaklines=true,
+    breakatwhitespace=true,
+    showstringspaces=false,
+    keepspaces=true,
+    xleftmargin=0.2cm,
+    framexleftmargin=0.2cm,
+    keywordstyle=\color{keywordblue}\bfseries,
+    stringstyle=\color{stringgreen},
+    commentstyle=\color{commentgray}\itshape
+}
+
+% ==============================
+% DOCUMENT START
+% ==============================
+\begin{document}
+
+% ==============================
+% COVER PAGE
+% ==============================
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+
+\vspace*{0.8cm}
+
+{\Large\textbf{DEPARTMENT OF COMPUTER APPLICATIONS}}
+
+\vspace{1.8cm}
+
+{\LARGE\textbf{COMBINED ASSIGNMENT}}
+
+\vspace{0.8cm}
+
+{\Huge\textbf{HALF ADDER SIMULATOR}}
+
+\vspace{0.6cm}
+
+{\large
+Digital Electronics, Data Structures\\
+and Software Engineering
+}
+
+\vspace{2cm}
+
+{\large\textbf{SUBMITTED TO}}
+
+\vspace{0.5cm}
+
+{\large
+Ms. Somina Augustine\\
+Mr. Amal K. Jose\\
+Ms. Sona Maria Sebastian
+}
+
+\vspace{0.3cm}
+
+{\normalsize
+Assistant Professors\\
+Department of Computer Applications
+}
+
+\vspace{1.8cm}
+
+{\large\textbf{SUBMITTED BY}}
+
+\vspace{0.5cm}
+
+{\Large\textbf{Adithyan K}}
+
+\vspace{0.3cm}
+
+{\large MCA -- Roll No. 06}
+
+\vspace{0.3cm}
+
+{\large Department of Computer Applications}
+
+\vfill
+
+\end{center}
+\end{titlepage}
+
+% ==============================
+% PAGE 1 - ABSTRACT
+% ==============================
+
+\section*{Abstract}
+
+This project is a web-based Half Adder Simulator that performs binary addition using two binary inputs.
+
+It combines concepts from Digital Electronics, Data Structures, and Software Engineering. Half Adder logic is implemented using JavaScript, while an array and an object are used to store the input values and latest calculation details.
+
+The webpage includes interactive input controls, Sum and Carry output displays, real-time XOR and AND logic gate paths, an automatically highlighting truth table, and an arithmetic calculation explanation bar. The project connects theoretical digital logic concepts with an interactive software implementation.
+
+% ==============================
+% PROBLEM STATEMENT
+% ==============================
+
+\section*{Problem Statement}
+
+To develop a simple, responsive, and interactive web application that performs Half Adder operations, displays the Sum and Carry outputs in real time, and maintains the latest calculation details using structured data representations.
+
+% ==============================
+% OBJECTIVES
+% ==============================
+
+\section*{Objectives}
+
+\begin{itemize}
+    \item To understand the working of a Half Adder combinational circuit.
+    \item To calculate binary Sum and Carry using JavaScript logic operations.
+    \item To understand the practical use of XOR and AND gates in binary arithmetic.
+    \item To understand the use of arrays and objects in JavaScript for state management.
+    \item To develop a clean and responsive webpage using HTML, CSS, and JavaScript.
+    \item To plan the user interface using a Figma prototype and verify its working through testing.
+\end{itemize}
+
+% ==============================
+% TOOLS AND TECHNOLOGIES
+% ==============================
+
+\section*{Tools and Technologies}
+
+\begin{itemize}
+    \item \textbf{HTML:} Used to structure the webpage, define interactive switch buttons, output cards, and the truth table.
+    \item \textbf{CSS:} Used to style the interface, implement responsive grid layouts, and highlight active logic states.
+    \item \textbf{JavaScript:} Used for input handling, Boolean logic calculations, array and object state tracking, and dynamically updating the DOM.
+    \item \textbf{Figma:} Used to plan the layout, wireframe the visual components, and create an interactive prototype.
+\end{itemize}
+
+\clearpage
+
+% ==========================================
+% 1. DIGITAL ELECTRONICS - HALF ADDER
+% ==========================================
+
+\section{Digital Electronics -- Half Adder}
+
+% ------------------------------------------
+% 1.1 INTRODUCTION
+% ------------------------------------------
+
+\subsection{Introduction}
+
+A Half Adder is a combinational logic circuit that adds two binary bits. The two inputs are designated as A and B. The circuit produces two outputs, named Sum and Carry.
+
+A Half Adder is useful in binary arithmetic because it performs the addition of two single-bit binary numbers. It serves as a foundational building block for constructing complex arithmetic logic circuits, such as Full Adders and multi-bit Ripple Carry Adders.
+
+% ------------------------------------------
+% 1.2 INPUTS AND OUTPUTS
+% ------------------------------------------
+
+\subsection{Inputs and Outputs}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|p{9.5cm}|}
+\hline
+\textbf{Symbol} & \textbf{Description} \\
+\hline
+A & First binary input operand (0 or 1) \\
+\hline
+B & Second binary input operand (0 or 1) \\
+\hline
+Sum & Result of binary addition, representing the least significant bit \\
+\hline
+Carry & Carry generated by the addition, representing arithmetic overflow \\
+\hline
+\end{tabular}
+\end{center}
+
+% ------------------------------------------
+% 1.3 BOOLEAN EXPRESSIONS
+% ------------------------------------------
+
+\subsection{Boolean Expressions}
+
+The Sum output is obtained using an Exclusive-OR (XOR) gate:
+\[
+\boxed{\text{Sum} = A \oplus B = \overline{A}B + A\overline{B}}
+\]
+
+The Carry output is obtained using a conjunction AND gate:
+\[
+\boxed{\text{Carry} = A \cdot B}
+\]
+
+The XOR operation produces 1 when exactly one of the two inputs is 1 (odd parity). The AND operation produces 1 only when both inputs are simultaneously 1.
+
+% ------------------------------------------
+% 1.4 TRUTH TABLE
+% ------------------------------------------
+
+\subsection{Truth Table}
+
+The truth table of a Half Adder shows all four possible combinations of the two binary inputs A and B and their corresponding Sum and Carry outputs.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{A} & \textbf{B} & \textbf{Sum ($A \oplus B$)} & \textbf{Carry ($A \cdot B$)} & \textbf{Binary Output} \\
+\hline
+0 & 0 & 0 & 0 & $00_2$ \\
+\hline
+0 & 1 & 1 & 0 & $01_2$ \\
+\hline
+1 & 0 & 1 & 0 & $01_2$ \\
+\hline
+1 & 1 & 0 & 1 & $10_2$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\textbf{Table 1: Half Adder Truth Table}
+\end{center}
+
+% ------------------------------------------
+% 1.5 WORKING IN THE WEB APPLICATION
+% ------------------------------------------
+
+\subsection{Working in the Web Application}
+
+The user toggles the values of A and B using the interactive input controls. Whenever an input value is modified, the program automatically evaluates the Boolean logic expressions and updates the Sum and Carry readouts.
+
+Simultaneously, the corresponding row in the truth table is visually highlighted, the circuit paths reflect active signal propagation, and the calculation explanation is updated in real time.
+
+\clearpage
+
+% ==========================================
+% 2. DATA STRUCTURES - ARRAY AND OBJECT
+% ==========================================
+
+\section{Data Structures -- Array and Object}
+
+% ------------------------------------------
+% 2.1 ARRAY
+% ------------------------------------------
+
+\subsection{Array}
+
+An array is a linear data structure used to store multiple values in a single contiguous variable. Each element inside an array can be accessed directly using its numerical index with $O(1)$ constant time complexity.
+
+In JavaScript, array indexing starts from 0.
+
+% ------------------------------------------
+% 2.2 USE OF ARRAY IN THE APPLICATION
+% ------------------------------------------
+
+\subsection{Use of Array in the Application}
+
+In this application, arrays are utilized for two key functions:
+\begin{itemize}
+    \item The array \texttt{inputValues} stores the instantaneous binary inputs $[A, B]$ in sequential order:
+    \begin{itemize}
+        \item Index 0 -- Current state of Input A
+        \item Index 1 -- Current state of Input B
+    \end{itemize}
+    \item A constant array of objects named \texttt{TRUTH\_TABLE} stores the four immutable states of the Half Adder for structured tabular rendering and state lookup.
+\end{itemize}
+
+Whenever the user toggles an input button, the corresponding index in \texttt{inputValues} is updated, and the calculation function reads these values to evaluate Sum and Carry.
+
+% ------------------------------------------
+% 2.3 JAVASCRIPT IMPLEMENTATION
+% ------------------------------------------
+
+\subsection{JavaScript Implementation}
+
+\begin{lstlisting}[language=JavaScript]
+// Array storing the instantaneous binary input states
+let inputValues = [0, 0];
+
+// Array storing the complete four-state truth table
+const TRUTH_TABLE = [
+    { a: 0, b: 0, sum: 0, carry: 0, bin: "00_2", dec: 0 },
+    { a: 0, b: 1, sum: 1, carry: 0, bin: "01_2", dec: 1 },
+    { a: 1, b: 0, sum: 1, carry: 0, bin: "01_2", dec: 1 },
+    { a: 1, b: 1, sum: 0, carry: 1, bin: "10_2", dec: 2 }
+];
+
+function toggleBit(terminal) {
+    const idx = (terminal === 'A') ? 0 : 1;
+    inputValues[idx] = (inputValues[idx] === 0) ? 1 : 0;
+    evaluateCircuit();
+}
+\end{lstlisting}
+
+% ------------------------------------------
+% 2.4 OBJECT
+% ------------------------------------------
+
+\subsection{Object}
+
+An object in JavaScript is an associative data structure that stores related data as key-value pairs. Each property value can be retrieved or updated using its corresponding descriptive key.
+
+% ------------------------------------------
+% 2.5 USE OF OBJECT IN THE APPLICATION
+% ------------------------------------------
+
+\subsection{Use of Object in the Application}
+
+In this project, an object named \texttt{currentCalculation} is used to encapsulate the complete telemetry of the ongoing calculation. It stores the input operands, evaluated Sum and Carry outputs, equivalent decimal value, and an execution timestamp.
+
+% ------------------------------------------
+% 2.6 JAVASCRIPT IMPLEMENTATION
+% ------------------------------------------
+
+\subsection{JavaScript Implementation}
+
+\begin{lstlisting}[language=JavaScript]
+let currentCalculation = {
+    inputA: 0,
+    inputB: 0,
+    sum: 0,
+    carry: 0,
+    decimalResult: 0,
+    timestamp: null
+};
+
+// Update with latest calculation details
+currentCalculation = {
+    inputA: bitA,
+    inputB: bitB,
+    sum: sum,
+    carry: carry,
+    decimalResult: (carry * 2) + sum,
+    timestamp: new Date().toISOString()
+};
+\end{lstlisting}
+
+% ------------------------------------------
+% 2.7 HOW CALCULATION RESULTS ARE MANAGED
+% ------------------------------------------
+
+\subsection{How Calculation Results Are Managed}
+
+\begin{itemize}
+    \item An array named \texttt{inputValues} stores the two binary inputs A and B.
+    \item A JavaScript object named \texttt{currentCalculation} stores the latest calculation details and metadata.
+    \item The Sum output is calculated using the bitwise XOR operation (\texttt{bitA \^{} bitB}), and Carry is calculated using the bitwise AND operation (\texttt{bitA \& bitB}).
+    \item The calculated outputs and arithmetic formula are updated dynamically on the webpage.
+    \item Whenever an input changes, the previous calculation record in the object is updated with the new state and timestamp.
+\end{itemize}
+
+% ------------------------------------------
+% 2.8 SOURCE CODE
+% ------------------------------------------
+
+\subsection{Source Code of the Half Adder Web Application}
+
+The Half Adder Web Application is developed using HTML for structure, CSS for styling, and JavaScript for implementing the logic and performing binary addition by calculating SUM and CARRY outputs.
+
+\vspace{0.4cm}
+\subsubsection{Complete HTML, CSS and JavaScript Code}
+
+The complete source code is included below.
+
+\textbf{HTML Code (index.html):}
+
+\begin{lstlisting}[language=HTML]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Half Adder Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Banner -->
+        <header>
+            <div>
+                <h1>HALF ADDER SIMULATOR</h1>
+                <p class="subtitle">Digital Electronics &bull; Data Structures &bull; Software Engineering</p>
+            </div>
+            <div id="statePill" class="state-pill">A = 0, B = 0</div>
+        </header>
+
+        <!-- Main Circuit Simulator Card -->
+        <div class="simulator-card">
+            <span class="card-tag">Interactive Logic Circuit</span>
+            
+            <div class="circuit-grid">
+                <!-- Inputs Column -->
+                <div class="inputs-col">
+                    <div class="switch-card">
+                        <div>
+                            <div class="switch-title">INPUT A</div>
+                            <div class="switch-sub">Bit Terminal 0</div>
+                        </div>
+                        <button id="btnA" class="btn-switch" onclick="toggleBit('A')">0</button>
+                    </div>
+
+                    <div class="switch-card">
+                        <div>
+                            <div class="switch-title">INPUT B</div>
+                            <div class="switch-sub">Bit Terminal 1</div>
+                        </div>
+                        <button id="btnB" class="btn-switch" onclick="toggleBit('B')">0</button>
+                    </div>
+                </div>
+
+                <!-- Circuit Schematic (Interactive SVG Vector) -->
+                <div class="circuit-view">
+                    <svg viewBox="0 0 320 180" class="circuit-svg">
+                        <path id="pathA_XOR" d="M 20 40 L 95 40" stroke="#334155" stroke-width="3" fill="none"/>
+                        <path id="pathA_AND" d="M 50 40 L 50 110 L 95 110" stroke="#334155" stroke-width="3" fill="none"/>
+                        <path id="pathB_AND" d="M 20 130 L 95 130" stroke="#334155" stroke-width="3" fill="none"/>
+                        <path id="pathB_XOR" d="M 70 130 L 70 60 L 95 60" stroke="#334155" stroke-width="3" fill="none"/>
+
+                        <!-- XOR Gate (SUM Output) -->
+                        <path d="M 95 30 Q 115 48 95 65 L 120 65 Q 150 48 120 30 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                        <path d="M 103 30 Q 123 48 103 65" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                        <text x="127" y="52" fill="#38bdf8" font-size="9" font-weight="bold">XOR</text>
+
+                        <!-- AND Gate (CARRY Output) -->
+                        <path d="M 110 100 L 145 100 A 18 18 0 0 1 145 135 L 110 135 Z" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                        <text x="120" y="121" fill="#10b981" font-size="9" font-weight="bold">AND</text>
+
+                        <!-- Output Lines -->
+                        <path id="pathSumOut" d="M 175 48 L 300 48" stroke="#334155" stroke-width="3" fill="none"/>
+                        <path id="pathCarryOut" d="M 163 118 L 300 118" stroke="#334155" stroke-width="3" fill="none"/>
+                    </svg>
+                </div>
+
+                <!-- Outputs Column -->
+                <div class="outputs-col">
+                    <div id="cardSum" class="out-card">
+                        <div>
+                            <div class="switch-sub" style="color:#38bdf8;">SUM (S)</div>
+                            <div style="font-size:0.8rem; color:#94a3b8;">A XOR B</div>
+                        </div>
+                        <div id="digitSum" class="out-digit">0</div>
+                    </div>
+
+                    <div id="cardCarry" class="out-card">
+                        <div>
+                            <div class="switch-sub" style="color:#10b981;">CARRY (C)</div>
+                            <div style="font-size:0.8rem; color:#94a3b8;">A * B (AND)</div>
+                        </div>
+                        <div id="digitCarry" class="out-digit">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arithmetic Result Bar -->
+            <div class="formula-bar">
+                <span class="formula-label">Binary Arithmetic Formula:</span>
+                <span id="formulaVal" class="formula-val">0 + 0 = 00_2 (Decimal 0)</span>
+            </div>
+        </div>
+
+        <!-- Truth Table Card -->
+        <div class="table-card">
+            <span class="card-tag">Truth Table & Boolean Expressions</span>
+            <table>
+                <thead>
+                    <tr>
+                        <th>State</th>
+                        <th>Input A</th>
+                        <th>Input B</th>
+                        <th>Sum (A XOR B)</th>
+                        <th>Carry (A * B)</th>
+                        <th>Binary Result</th>
+                        <th>Decimal</th>
+                    </tr>
+                </thead>
+                <tbody id="truthTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+\end{lstlisting}
+
+\vspace{0.4cm}
+\textbf{CSS Code (style.css):}
+
+\begin{lstlisting}[language=CSS]
+:root {
+    --bg-base: #0a0e17;
+    --bg-card: rgba(17, 24, 39, 0.85);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --neon-cyan: #38bdf8;
+    --neon-green: #10b981;
+    --text-high: #f8fafc;
+    --text-med: #94a3b8;
+    --text-low: #64748b;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-high);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    padding: 36px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.simulator-card, .table-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+}
+
+.circuit-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr 240px;
+    gap: 24px;
+    align-items: center;
+    background: rgba(10, 14, 23, 0.6);
+    border-radius: var(--radius-md);
+    padding: 24px;
+}
+
+.switch-card, .out-card {
+    background: rgba(17, 24, 39, 0.9);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-switch {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 2px solid var(--border-subtle);
+    background: #1e293b;
+    color: var(--text-low);
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-switch.on {
+    background: var(--neon-cyan);
+    color: #032b43;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+}
+
+.out-digit {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-low);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.out-digit.sum-lit {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.out-digit.carry-lit {
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green);
+}
+
+.formula-bar {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+}
+
+th, td {
+    padding: 12px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+tr.active-row {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--neon-cyan);
+    font-weight: 700;
+}
+\end{lstlisting}
+
+\vspace{0.4cm}
+\textbf{JavaScript Code (script.js):}
+
+\begin{lstlisting}[language=JavaScript]
+// Array Data Structure for terminal binary inputs [A, B]
+let inputValues = [0, 0];
+
+// Array Data Structure: Truth table combinations
+const TRUTH_TABLE = [
+    { a: 0, b: 0, sum: 0, carry: 0, bin: "00_2", dec: 0 },
+    { a: 0, b: 1, sum: 1, carry: 0, bin: "01_2", dec: 1 },
+    { a: 1, b: 0, sum: 1, carry: 0, bin: "01_2", dec: 1 },
+    { a: 1, b: 1, sum: 0, carry: 1, bin: "10_2", dec: 2 }
+];
+
+// Object Data Structure for latest calculation details
+let currentCalculation = {
+    inputA: 0,
+    inputB: 0,
+    sum: 0,
+    carry: 0,
+    decimalResult: 0,
+    timestamp: null
+};
+
+// Toggle Terminal Bit (A or B)
+function toggleBit(terminal) {
+    const idx = (terminal === 'A') ? 0 : 1;
+    inputValues[idx] = (inputValues[idx] === 0) ? 1 : 0;
+    evaluateCircuit();
+}
+
+// Evaluate Logic Gates and Update Interface
+function evaluateCircuit() {
+    const bitA = inputValues[0];
+    const bitB = inputValues[1];
+
+    // Boolean Logic Operations
+    const sum = bitA ^ bitB;   // XOR Gate for Sum
+    const carry = bitA & bitB; // AND Gate for Carry
+    const dec = (carry * 2) + sum;
+
+    // Update Object Data Structure
+    currentCalculation = {
+        inputA: bitA,
+        inputB: bitB,
+        sum: sum,
+        carry: carry,
+        decimalResult: dec,
+        timestamp: new Date().toISOString()
+    };
+
+    // Update Input UI Buttons
+    const btnA = document.getElementById('btnA');
+    btnA.innerText = bitA;
+    btnA.classList.toggle('on', bitA === 1);
+
+    const btnB = document.getElementById('btnB');
+    btnB.innerText = bitB;
+    btnB.classList.toggle('on', bitB === 1);
+
+    // Update Output Readouts
+    const digitSum = document.getElementById('digitSum');
+    digitSum.innerText = sum;
+    digitSum.classList.toggle('sum-lit', sum === 1);
+
+    const digitCarry = document.getElementById('digitCarry');
+    digitCarry.innerText = carry;
+    digitCarry.classList.toggle('carry-lit', carry === 1);
+
+    // Update Wire Illuminations
+    document.getElementById('pathA_XOR').setAttribute('stroke', bitA ? '#38bdf8' : '#334155');
+    document.getElementById('pathA_AND').setAttribute('stroke', bitA ? '#38bdf8' : '#334155');
+    document.getElementById('pathB_AND').setAttribute('stroke', bitB ? '#38bdf8' : '#334155');
+    document.getElementById('pathB_XOR').setAttribute('stroke', bitB ? '#38bdf8' : '#334155');
+    document.getElementById('pathSumOut').setAttribute('stroke', sum ? '#38bdf8' : '#334155');
+    document.getElementById('pathCarryOut').setAttribute('stroke', carry ? '#10b981' : '#334155');
+
+    // Update Equation Bar
+    document.getElementById('statePill').innerText = `A = ${bitA}, B = ${bitB}`;
+    document.getElementById('formulaVal').innerText = `${bitA} + ${bitB} = ${carry}${sum}_2 (Decimal ${dec})`;
+
+    // Re-render Truth Table
+    renderTruthTable();
+}
+
+// Render Truth Table and Highlight Active Row
+function renderTruthTable() {
+    const bitA = inputValues[0];
+    const bitB = inputValues[1];
+    const tbody = document.getElementById('truthTableBody');
+
+    tbody.innerHTML = TRUTH_TABLE.map((row, idx) => {
+        const isActive = (row.a === bitA && row.b === bitB);
+        return `
+            <tr class="${isActive ? 'active-row' : ''}">
+                <td>Row ${idx + 1} ${isActive ? '-> [ACTIVE]' : ''}</td>
+                <td>${row.a}</td>
+                <td>${row.b}</td>
+                <td><strong style="color:#38bdf8;">${row.sum}</strong></td>
+                <td><strong style="color:#10b981;">${row.carry}</strong></td>
+                <td><code>${row.bin}</code></td>
+                <td>${row.dec}</td>
+            </tr>
+        `;
+    }).join('');
+}
+
+window.onload = evaluateCircuit;
+\end{lstlisting}
+
+\clearpage
+
+% ==========================================
+% 3. SOFTWARE ENGINEERING - DESIGN AND PROTOTYPE
+% ==========================================
+
+\section{Software Engineering -- Design and Prototype}
+
+% ------------------------------------------
+% 3.1 REQUIREMENT ANALYSIS
+% ------------------------------------------
+
+\subsection{Requirement Analysis}
+
+Before developing the application, its basic requirements were identified.
+
+\textbf{Functional Requirements}
+
+\begin{itemize}
+    \item Accept binary inputs A and B through interactive switches.
+    \item Calculate Sum and Carry when the input values are changed.
+    \item Display the outputs and calculation explanation.
+    \item Show the Half Adder truth table and highlight the active state row.
+    \item Allow the user to toggle inputs and observe instantaneous circuit response.
+\end{itemize}
+
+\textbf{Non-Functional Requirements}
+
+\begin{itemize}
+    \item The interface should be easy to understand and operate.
+    \item The application should respond quickly with minimal latency.
+    \item The webpage should be visually clear, consistent, and responsive.
+    \item The calculation results should be accurate across all input combinations.
+\end{itemize}
+
+% ==========================================
+% 3.2 APPLICATION PROTOTYPE USING FIGMA
+% ==========================================
+
+\subsection{Application Prototype Using Figma}
+
+A prototype was prepared to plan the user interface and overall appearance of the Half Adder Simulator application. The design focuses on providing a simple, clear, and user-friendly interface for users to select binary inputs and understand the outputs of a Half Adder.
+
+The prototype contains the following interface components:
+
+\begin{itemize}
+    \item \textbf{Application Header:} Displays the title ``Half Adder Simulator'' and a short description of the application.
+    \item \textbf{Input Section:} Provides two toggle buttons, Input A and Input B, allowing users to select binary values 0 or 1.
+    \item \textbf{Output Section:} Displays the calculated SUM and CARRY outputs separately with distinctive visual styling.
+    \item \textbf{Logic Gates Section:} Displays the XOR gate responsible for producing SUM and the AND gate responsible for producing CARRY.
+    \item \textbf{Truth Table:} Displays all four possible combinations of binary inputs and highlights the active row.
+    \item \textbf{Calculation Information:} Displays a short explanation of the selected inputs and the latest calculation details.
+\end{itemize}
+
+The layout is designed to make the application easy to understand and operate.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{proto_all_states.png}{%
+        \includegraphics[width=0.92\textwidth]{proto_all_states.png}%
+    }{%
+    \IfFileExists{proto_all.png}{%
+        \includegraphics[width=0.92\textwidth]{proto_all.png}%
+    }{%
+    \IfFileExists{proto.png}{%
+        \includegraphics[width=0.85\textwidth]{proto.png}%
+    }{%
+        \fbox{\parbox[c][6cm][c]{0.75\textwidth}{\centering \textbf{[ Prototype Interface of the Half Adder Simulator ]}\\\vspace{4pt}\small Upload prototype screenshot to Overleaf file tree}}%
+    }}}
+    \caption{Prototype Interface of the Half Adder Simulator}
+    \label{fig:half-adder-prototype}
+\end{figure}
+
+% ==========================================
+% 3.3 FEASIBILITY STUDY
+% ==========================================
+
+\subsection{Feasibility Study}
+
+A feasibility study was conducted to determine whether the Half Adder Simulator application can be developed and used with the available resources. The study considers technical and economic feasibility.
+
+\subsubsection{Technical Feasibility}
+
+The Half Adder Simulator is technically feasible because it uses basic and widely supported web technologies.
+
+\begin{itemize}
+    \item \textbf{HTML:} Used to create the structure and elements of the application.
+    \item \textbf{CSS:} Used to design the layout, colours, buttons, and overall appearance.
+    \item \textbf{JavaScript:} Used to implement the Half Adder logic, perform calculations, and update the displayed outputs.
+    \item \textbf{Web Browser:} The application can run in a modern web browser without requiring additional software installation.
+\end{itemize}
+
+The technologies used are suitable for developing the application, and the project does not require complex hardware or advanced system resources.
+
+\subsubsection{Economic Feasibility}
+
+The project is economically feasible because it can be developed using freely available tools and technologies.
+
+\begin{itemize}
+    \item HTML, CSS, and JavaScript are open web technologies and do not require paid licences.
+    \item Development can be carried out using free code editors and web browsers.
+    \item No additional hardware or expensive equipment is required.
+    \item The application can be developed, tested, and maintained with minimal cost.
+\end{itemize}
+
+Therefore, the Half Adder Simulator is both technically and economically feasible for implementation as a simple web-based educational application.
+
+\clearpage
+
+% ==========================================
+% 4. IMPLEMENTATION AND TESTING
+% ==========================================
+
+\section{Implementation and Testing}
+
+% ------------------------------------------
+% 4.1 DEVELOPED WEBPAGE
+% ------------------------------------------
+
+\subsection{Developed Webpage}
+
+The completed webpage allows the user to select two binary inputs, A and B, using interactive buttons.
+
+The Sum and Carry outputs are updated automatically whenever an input value changes. The webpage also displays XOR and AND logic gate paths, the Half Adder truth table, a calculation explanation, and the latest calculation details.
+
+The selected combination is highlighted in the truth table in real time.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{half-adder.png}{%
+        \includegraphics[width=0.85\textwidth]{half-adder.png}%
+    }{%
+    \IfFileExists{half_adder.png}{%
+        \includegraphics[width=0.85\textwidth]{half_adder.png}%
+    }{%
+        \fbox{\parbox[c][6cm][c]{0.75\textwidth}{\centering \textbf{[ Developed Half Adder Simulator Web Application ]}\\\vspace{4pt}\small Upload \texttt{half-adder.png} to Overleaf file tree}}%
+    }}
+    \caption{Developed Half Adder Simulator Web Application}
+    \label{fig:half-adder}
+\end{figure}
+
+% ==========================================
+% 4.2 TESTING
+% ==========================================
+
+\subsection{Testing}
+
+The application was tested using different combinations of binary inputs. The outputs were compared with the Half Adder truth table to check whether the Sum and Carry values were correct.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{A} & \textbf{B} & \textbf{Sum} & \textbf{Carry} & \textbf{Status} \\
+\hline
+0 & 0 & 0 & 0 & \textbf{PASS} \\
+\hline
+0 & 1 & 1 & 0 & \textbf{PASS} \\
+\hline
+1 & 0 & 1 & 0 & \textbf{PASS} \\
+\hline
+1 & 1 & 0 & 1 & \textbf{PASS} \\
+\hline
+\end{tabular}
+\caption{Selected Test Cases}
+\label{tab:half-adder-test}
+\end{table}
+
+Input selection, automatic calculation, output display, and truth table highlighting were also verified across all states.
+
+% ==========================================
+% 4.3 RESULT
+% ==========================================
+
+\subsection{Result}
+
+The Half Adder Simulator was developed successfully using HTML, CSS, and JavaScript. It produces the correct Sum and Carry outputs for all four possible combinations of binary inputs.
+
+The calculation details, including the input values, Sum, Carry, and calculation time, are stored in the \texttt{currentCalculation} object. Whenever a new calculation is performed, the previous calculation details are updated with the latest values.
+
+% ==========================================
+% 4.4 CONCLUSION
+% ==========================================
+
+\subsection{Conclusion}
+
+This project helped us understand how concepts from different subjects can be combined into one application. Half Adder logic was implemented using JavaScript, and the webpage was developed to demonstrate its working.
+
+The project also gave us practical experience in designing a user interface and connecting theoretical concepts with a working web application.
+
+\end{document}

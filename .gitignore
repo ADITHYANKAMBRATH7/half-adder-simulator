@@ -1,0 +1,18 @@
+# Binaries
+*.exe
+*.o
+*.obj
+
+# LaTeX temp files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Python cache / scripts
+__pycache__/
+clean_report.py
+fix_latex.py
